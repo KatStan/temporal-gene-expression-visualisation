@@ -1,0 +1,156 @@
+library(shiny)
+library(tidyverse)
+
+# set config environment 
+# Sys.setenv(R_CONFIG_ACTIVE = ..)
+current_config <- config::get()
+
+
+# You can create a separate R script (.R file) for the module in the R/ 
+# subdirectory of your application. It will automatically be sourced (as of 
+# Shiny 1.5.0) when the application is loaded.
+# common::source.all(path = "R/functions")
+# common::source.all(path = "R/modules")
+
+
+# app data initialisation ---------------------------------------------
+se <- readRDS(current_config$dataset)
+gene_table <- as.data.frame(SummarizedExperiment::rowData(se))
+tc_metadata <- se@metadata
+
+# UI -----------------------------------------------------------------
+
+ui <- bslib::page_fluid(
+
+  titlePanel("Choose your gene, get a logTPM view over time!"),
+  fluidRow(style = "margin-bottom: 35px;"),
+  fluidRow(
+    column(4, table_single_selection_UI("geneTable")), 
+    column(1),
+    column(5, temporal_heatmap_UI("heatmap")), 
+    column(2)
+  ),
+  fluidRow(
+    style = "height: 50px; min-height: 70px;",
+    column(1),
+    column(3, uiOutput("condRadioGeneIDName")),
+    column(2),
+    column(4, conditional_download_button_UI("condDownloadButton")), 
+    column(2)
+  ),
+
+  fluidRow(
+    column(1),
+    column(10, table_readonly_UI("infoTable")), 
+    column(1)
+  )
+)
+
+# Server ------------------------------------------------------------------
+
+server <- function(input, output) {
+  
+  # gene table for selection -------------------------------
+  gene_info <- table_single_selection_server("geneTable", gene_table)
+  
+  gene_qualifier <- reactive({
+    gene_info()[,"gene_id"]
+  })
+  
+  gene_name <- reactive({
+    gene_info()[,"gene_name"]
+  })
+  
+  gene_values <- reactive({
+    gene_ids <- gene_table %>% filter(gene_name == gene_name()) %>%
+      dplyr::pull(gene_id)
+    SummarizedExperiment::assays(se)$log_tpm[gene_ids,] %>% as.data.frame()
+  })
+  
+  
+  # radio button for determining heatmap matrix ------------------------------
+  # if gene_name is not unique, user selects what it plots, just that specific
+  # gene id, or all gene_id of the gene_name TPM values (summed together per t)
+  output$condRadioGeneIDName <- renderUI({
+    req((gene_values() %>% nrow) > 1) 
+    tagList(
+      radioButtons( 
+        inputId = "radio_gene_id_name", 
+        label = tags$span(
+          "Plot values of gene ID or gene name?",
+          bslib::tooltip(
+            bsicons::bs_icon("question-circle"),
+            "The selected gene name has multiple gene_id mappings. Select if you 
+              want to see gene expression of the selected gene ID, or of the 
+              gene name, which is an aggregation of all TPMs of all gene IDs per
+              timepoint, similar to tximport.",
+            id = "tip",
+            placement = "right"
+          )
+        ), 
+        choices = list( 
+          "Gene ID" = "id", 
+          "Gene name" = "name"
+        ),
+        selected = character(0)
+      )
+    )
+  })
+  
+  # final gene values for plotting ---------------------------------------------
+  single_gene_values <- reactive({
+    if((gene_values() %>% nrow) == 1) {
+      gene_values()
+    }
+    else {
+      req(input$radio_gene_id_name)
+      switch (input$radio_gene_id_name,
+        "id" = gene_values()[gene_qualifier(),] %>% as.data.frame(),
+        "name" = gene_values() %>% tibble::remove_rownames() %>% 
+          summarise(across(everything(), sum))
+      )
+    }
+  })
+  
+  
+  # temporal heatmap ---------------------------------------------------------
+  heatmap_matrix <- reactive({
+    temporal_heatmap_matrix_creation(single_gene_values(), 
+                                     SummarizedExperiment::colData(se))})
+  
+  plot_title <- reactive(paste0("Logtpm of ", gene_name(), " over time"))
+  
+  heatmap_plot <- temporal_heatmap_server("heatmap", 
+                                          heatmap_matrix = heatmap_matrix, 
+                                          title = plot_title,
+                                          row_ann = list(
+                                            gender = tc_metadata$timecourse$subject_gender,
+                                            race = tc_metadata$timecourse$subject_race,
+                                            col = list(
+                                            gender = c("Female" = "yellow", 
+                                                       "Male" = "lightblue"),
+                                            race = c("Caucasian" = "green", 
+                                                     "African_American" = "orange", 
+                                                     "Hispanic" = "pink",
+                                                     "Asian" = "purple")
+                                                  )
+                                            )
+                                          )                                            
+
+
+  # metadata table for reading ------------------------------
+  table_readonly_Server("infoTable", tc_metadata$timecourse)
+  
+  
+  # download button -----------------------------------------
+  file_name <- reactive(paste0("temporal_heatmap_log_tpm_", gene_name(), ".png"))
+  conditional_download_button_server("condDownloadButton", 
+                            heatmap_plot, 
+                            file_name, 
+                            button_label = "Download logTPM heatmap")
+  
+}
+
+# Run the application 
+shinyApp(ui = ui, server = server)
+
