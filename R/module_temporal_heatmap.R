@@ -8,7 +8,7 @@ temporal_heatmap_UI <- function(id) {
 
 # has output$ for rendering plot and returns the ComplexHeatmap object
 # row_ann is a list of arguments for ComplexHeatmap::rowAnnotation
-temporal_heatmap_server <- function(id, heatmap_matrix, title, row_ann){
+temporal_heatmap_server <- function(id, heatmap_matrix, title, row_ann, legend_name){
   stopifnot(is.reactive(heatmap_matrix))
   stopifnot(is.reactive(title))
   
@@ -33,7 +33,7 @@ temporal_heatmap_server <- function(id, heatmap_matrix, title, row_ann){
           ),
         column_title = title(),
         column_title_gp = grid::gpar(fontsize = 18),
-        name = "Gene expression"
+        name = legend_name
       )
     })
     

@@ -1,6 +1,6 @@
 #' Creating temporal heatmap matrix
 #'
-#' From a named numeric that contains all the gene expression values, across all
+#' From a dataframe that contains all the gene expression values, across all
 #' protocol repeats and all times, you want to show it as a heatmap so that each
 #' row is a time course and you can follow the progression of a gene's value 
 #' over time, in each repeat. This function makes the matrix that will be given

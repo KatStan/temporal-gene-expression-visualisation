@@ -9,8 +9,6 @@ current_config <- config::get()
 # You can create a separate R script (.R file) for the module in the R/ 
 # subdirectory of your application. It will automatically be sourced (as of 
 # Shiny 1.5.0) when the application is loaded.
-# common::source.all(path = "R/functions")
-# common::source.all(path = "R/modules")
 
 
 # app data initialisation ---------------------------------------------
@@ -80,10 +78,10 @@ server <- function(input, output) {
           "Plot values of gene ID or gene name?",
           bslib::tooltip(
             bsicons::bs_icon("question-circle"),
-            "The selected gene name has multiple gene_id mappings. Select if you 
-              want to see gene expression of the selected gene ID, or of the 
-              gene name, which is an aggregation of all TPMs of all gene IDs per
-              timepoint, similar to tximport.",
+            "The selected gene name is associated with multiple gene IDs in the 
+            annotation source. Choose whether to visualise expression for the 
+            selected gene ID individually or to aggregate expression (sum TPMs,
+            then log transform) across all gene IDs sharing the selected gene name.",
             id = "tip",
             placement = "right"
           )
@@ -106,8 +104,7 @@ server <- function(input, output) {
       req(input$radio_gene_id_name)
       switch (input$radio_gene_id_name,
         "id" = gene_values()[gene_qualifier(),] %>% as.data.frame(),
-        "name" = gene_values() %>% tibble::remove_rownames() %>% 
-          summarise(across(everything(), sum))
+        "name" = aggregate_TPM_values(gene_values)
       )
     }
   })
@@ -134,7 +131,8 @@ server <- function(input, output) {
                                                      "Hispanic" = "pink",
                                                      "Asian" = "purple")
                                                   )
-                                            )
+                                            ),
+                                          legend_name = "Expression (logTPM)"
                                           )                                            
 
 
