@@ -121,12 +121,12 @@ server <- function(input, output) {
                                           heatmap_matrix = heatmap_matrix, 
                                           title = plot_title,
                                           row_ann = list(
-                                            gender = tc_metadata$timecourse$subject_gender,
-                                            race = tc_metadata$timecourse$subject_race,
+                                            Gender = tc_metadata$timecourse$subject_gender,
+                                            Race = tc_metadata$timecourse$subject_race,
                                             col = list(
-                                            gender = c("Female" = "yellow", 
+                                            Gender = c("Female" = "yellow", 
                                                        "Male" = "lightblue"),
-                                            race = c("Caucasian" = "green", 
+                                            Race = c("Caucasian" = "green", 
                                                      "African_American" = "orange", 
                                                      "Hispanic" = "pink",
                                                      "Asian" = "purple")
