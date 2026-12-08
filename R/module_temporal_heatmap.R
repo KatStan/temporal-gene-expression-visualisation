@@ -33,7 +33,8 @@ temporal_heatmap_server <- function(id, heatmap_matrix, title, row_ann, legend_n
           ),
         column_title = title(),
         column_title_gp = grid::gpar(fontsize = 18),
-        name = legend_name
+        name = legend_name,
+        heatmap_legend_param = list(title_position = "lefttop-rot")
       )
     })
     
