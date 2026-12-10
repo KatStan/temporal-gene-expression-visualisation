@@ -16,7 +16,8 @@ patterns you are interested in, across time and in all repeats of the *same*
 protocol, simultaneously.
 
 ## How to use
-The app is hosted on Posit Connect Cloud and is accessible [here](https://katarinas-temporal-gene-expression-visualisation.share.connect.posit.cloud/).
+The app is hosted on Posit Connect Cloud and is accessible [here](https://katarinas-temporal-gene-expression-visualisation.share.connect.posit.cloud/).  
+The design doc is hosted [here](https://katstan.github.io/temporal-gene-expression-visualisation/).
 
 ## On a personal note
 This app was inspired by a common situation I had in my 1:1 supervisor meetings,
