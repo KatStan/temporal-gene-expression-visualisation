@@ -7,6 +7,7 @@ on:
       - main
     paths: 
       - 'design_doc.Rmd'
+      - 'static/design_doc_images/'
   workflow_dispatch:
 
 permissions:
