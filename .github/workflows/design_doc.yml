@@ -20,7 +20,10 @@ jobs:
       # Get source files from GitHub
       - name: Checkout
         uses: actions/checkout@v4
-
+        
+      - name: Install system dependencies
+        run: sudo apt-get install -y libcurl4-gnutls-dev
+        
       # Install R
       - name: Setup R
         uses: r-lib/actions/setup-r@v2
