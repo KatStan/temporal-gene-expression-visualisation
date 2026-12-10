@@ -7,8 +7,8 @@ expression levels over time. An example would be developing a protocol for stem
 cell differentiation and you collect gene expression data (bulk RNA-seq) in 
 certain timepoints (e.g. 5 timepoints), over the course of the protocol. You 
 will repeat this a few times, let's say 3 times. This leaves you with 5\*3 bulk 
-RNA-seq samples and the questions: \
-1) does this protocol behave the same way at the gene expression level?\
+RNA-seq samples and the questions: 
+1) does this protocol behave the same way at the gene expression level?
 2) how is each gene behaving over the course of the protocol?
 
 This app allows for a quick **visual** comparison of any gene's expression 
