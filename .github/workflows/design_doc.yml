@@ -1,5 +1,5 @@
 
-name: Render and deploy website
+name: Render and deploy design doc
 
 on:
   push:
