@@ -12,7 +12,6 @@
 #'
 #' @examples 
 #' aggregate_TPM_values(gene_values)
-
 aggregate_TPM_values <- function(gene_values) {
   stopifnot(is.reactive(gene_values))
   gene_values() %>% tibble::remove_rownames() %>% 

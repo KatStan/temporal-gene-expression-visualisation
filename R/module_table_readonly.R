@@ -1,3 +1,13 @@
+################################################################################
+#'                      Read-only Table Module
+#' 
+#' Shows information in table with a filter enabled and no pagination, just
+#' vertical scrolling
+#' 
+#' Implemented with DT
+#'  
+################################################################################
+
 
 table_readonly_UI <- function(id) {
   tagList(

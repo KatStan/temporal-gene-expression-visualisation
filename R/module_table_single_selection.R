@@ -1,3 +1,17 @@
+################################################################################
+#'                      Single Selection Table Module
+#' 
+#' Shows information in table with a filter and pagination (n=6) enabled,
+#' single-selection is enabled
+#' 
+#' Returns selected row (not id, the actual information of that row)
+#' 
+#' Implemented with DT
+#'  
+################################################################################
+
+
+
 table_single_selection_UI <- function(id) {
   tagList(
     DT::DTOutput(NS(id,"dataTable"))
