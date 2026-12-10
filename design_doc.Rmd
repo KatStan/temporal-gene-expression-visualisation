@@ -23,7 +23,9 @@ knitr::opts_chunk$set(echo = TRUE)
 1) does this protocol behave the same way at the gene expression level?\
 2) how is each gene behaving over the course of the protocol?
 
-This app allows for a quick **visual** comparison of any gene's expression patterns you are interested in, across time and in all repeats of the protocol, simultaneously.
+This app allows for a quick **visual** comparison of any gene's expression 
+patterns you are interested in, across time and in all repeats of the **same**
+protocol, simultaneously.
 
 **Target users:** \
 Scientists, research assistants, PhD students, bioinformaticians, etc. whoever acquires temporal bulk RNA-seq data from a protocol repeated several times and wants quick insights to make better decisions in optimising the protocol.
