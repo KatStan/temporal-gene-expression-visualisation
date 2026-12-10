@@ -1,3 +1,16 @@
+################################################################################
+#'                      Heatmap Visualisation Module
+#' 
+#' Creates ComplexHeatmap object from heatmap matrix for plotting and visualises
+#' as heatmap plot with row clustering (no column clustering)
+#' Row annotation is supported by optionally passing a list of key-value pair 
+#' arguments for ComplexHeatmap::rowAnnotation
+#'
+#' Returns ComplexHeatmap object (e.g. downloading)
+#'  
+################################################################################
+
+
 temporal_heatmap_UI <- function(id) {
   tagList(
     plotOutput(NS(id, "heatmap"), height = "500px")
@@ -8,7 +21,7 @@ temporal_heatmap_UI <- function(id) {
 
 # has output$ for rendering plot and returns the ComplexHeatmap object
 # row_ann is a list of arguments for ComplexHeatmap::rowAnnotation
-temporal_heatmap_server <- function(id, heatmap_matrix, title, row_ann, legend_name){
+temporal_heatmap_server <- function(id, heatmap_matrix, title, row_ann=NULL, legend_name){
   stopifnot(is.reactive(heatmap_matrix))
   stopifnot(is.reactive(title))
   
@@ -22,15 +35,9 @@ temporal_heatmap_server <- function(id, heatmap_matrix, title, row_ann, legend_n
         cluster_rows = TRUE,
         show_row_names = TRUE,
         cluster_columns = FALSE,
-        show_heatmap_legend = TRUE, #
-        # scale = "none",
-        # cellwidth = 45, 
-        # cellheight = 20,
-        # fontsize = 14, 
-        left_annotation = do.call(
-          ComplexHeatmap::rowAnnotation,
-          row_ann
-          ),
+        show_heatmap_legend = TRUE, 
+        left_annotation = if (!is.null(row_ann)) 
+          do.call(ComplexHeatmap::rowAnnotation, row_ann),
         column_title = title(),
         column_title_gp = grid::gpar(fontsize = 18),
         name = legend_name,
