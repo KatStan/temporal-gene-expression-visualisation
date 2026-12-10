@@ -10,10 +10,6 @@ title: 'Design document: Temporal gene expression visualisation app'
     
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
-
 
 **Author:** Katarina Stankovic
 
