@@ -1,3 +1,5 @@
+[![Latest Release](https://img.shields.io/github/v/release/KatStan/temporal-gene-expression-visualisation)](https://github.com/KatStan/temporal-gene-expression-visualisation/releases)
+
 # Temporal gene expression visualisation
 App created as part of my master's thesis with the goal of dynamically 
 visualising any selected gene's expression over time, across multiple repeats.
