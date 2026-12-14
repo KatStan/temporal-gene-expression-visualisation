@@ -29,7 +29,7 @@ ui <- bslib::page_fluid(
     column(2)
   ),
   fluidRow(
-    style = "height: 50px; min-height: 70px;",
+    style = "min-height: 95px;",
     column(1),
     column(3, uiOutput("condRadioGeneIDName")),
     column(2),
