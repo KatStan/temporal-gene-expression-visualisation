@@ -19,6 +19,18 @@ tc_metadata <- se@metadata
 # UI -----------------------------------------------------------------
 
 ui <- bslib::page_fluid(
+  bslib::card(
+      bslib::card_header(
+        class = "bg-dark text-white d-flex align-items-center",
+        h4("My Shiny App", class = "m-0"),
+        div(
+          class = "ms-auto",
+          actionButton("btn1", "Button 1"),
+          actionButton("btn2", "Button 2"),
+          actionButton("btn3", "Button 3")
+        )
+      )
+    ),
 
   titlePanel("Choose your gene, get a logTPM view over time!"),
   fluidRow(style = "margin-bottom: 35px;"),
