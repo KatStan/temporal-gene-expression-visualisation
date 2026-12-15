@@ -19,6 +19,21 @@ tc_metadata <- se@metadata
 # UI -----------------------------------------------------------------
 
 ui <- bslib::page_fluid(
+  bslib::card(
+      bslib::card_header(
+        class = "bg-dark text-white d-flex align-items-center",
+        h4("Temporal gene expression visualisation", class = "m-0"),
+        div(
+          class = "ms-auto",
+          actionButton("how_to", "How to Use"),
+          actionButton("dev_docs", "Developer Docs",
+                       onclick ="window.open('https://katstan.github.io/temporal-gene-expression-visualisation', '_blank')"),
+          actionButton("source_code_github", "App Code", 
+                       icon = icon("github"),
+                       onclick ="window.open('https://github.com/KatStan/temporal-gene-expression-visualisation', '_blank')")
+        )
+      )
+    ),
 
   titlePanel("Choose your gene, get a logTPM view over time!"),
   fluidRow(style = "margin-bottom: 35px;"),
@@ -29,7 +44,7 @@ ui <- bslib::page_fluid(
     column(2)
   ),
   fluidRow(
-    style = "height: 50px; min-height: 70px;",
+    style = "min-height: 95px;",
     column(1),
     column(3, uiOutput("condRadioGeneIDName")),
     column(2),
@@ -47,6 +62,20 @@ ui <- bslib::page_fluid(
 # Server ------------------------------------------------------------------
 
 server <- function(input, output) {
+  
+  # how-to modal message -------------------------------------------
+  observe({ 
+    showModal( 
+      modalDialog( 
+        title = "How to Use the App", 
+        easy_close = TRUE, 
+        HTML(how_to_instructions),
+        size = "l" 
+      ) 
+    ) 
+  }) |> 
+    bindEvent(input$how_to) 
+  
   
   # gene table for selection -------------------------------
   gene_info <- table_single_selection_server("geneTable", gene_table)
@@ -78,10 +107,7 @@ server <- function(input, output) {
           "Plot values of gene ID or gene name?",
           bslib::tooltip(
             bsicons::bs_icon("question-circle"),
-            "The selected gene name is associated with multiple gene IDs in the 
-            annotation source. Choose whether to visualise expression for the 
-            selected gene ID individually or to aggregate expression (sum TPMs,
-            then log transform) across all gene IDs sharing the selected gene name.",
+            aggregation_explanation,
             id = "tip",
             placement = "right"
           )
