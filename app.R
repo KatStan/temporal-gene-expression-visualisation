@@ -25,10 +25,10 @@ ui <- bslib::page_fluid(
         h4("Temporal gene expression visualisation", class = "m-0"),
         div(
           class = "ms-auto",
-          actionButton("btn1", "Button 1"),
-          actionButton("btn2", "Developer Docs",
+          actionButton("how-to", "How to Use"),
+          actionButton("dev_docs", "Developer Docs",
                        onclick ="window.open('https://katstan.github.io/temporal-gene-expression-visualisation', '_blank')"),
-          actionButton("btn3", "App Code", 
+          actionButton("source_code_github", "App Code", 
                        icon = icon("github"),
                        onclick ="window.open('https://github.com/KatStan/temporal-gene-expression-visualisation', '_blank')")
         )
