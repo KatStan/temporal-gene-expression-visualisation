@@ -107,10 +107,7 @@ server <- function(input, output) {
           "Plot values of gene ID or gene name?",
           bslib::tooltip(
             bsicons::bs_icon("question-circle"),
-            "The selected gene name is associated with multiple gene IDs in the 
-            annotation source. Choose whether to visualise expression for the 
-            selected gene ID individually or to aggregate expression (sum TPMs,
-            then log transform) across all gene IDs sharing the selected gene name.",
+            aggregation_explanation,
             id = "tip",
             placement = "right"
           )

@@ -3,3 +3,7 @@ In the gene table, you can use the filters above each column, or the overall Sea
 The heatmap shows all the protocol repeats, with individual samples per repeat chronologically ordered from left to right, labelled with the time of collection offset. The heatmap has annotations per row (protocol repeat) and row clustering active, and no additional scaling. The legend provides info on the row metadata plotted. You also have the option of downloading the plot that you see as-is.<br>
 Below, there is a metadata table, containing info on the protocol repeat itself. Selecting a row(s) does not trigger an action.<br>
 If you are interested in how this app was built, the design doc and source code repo on GitHub are accesible via the buttons in the top right of the app."
+
+
+
+aggregation_explanation <- "The selected gene name is associated with multiple gene IDs in the annotation source. Choose whether to visualise expression for the selected gene ID individually or to aggregate expression (sum TPMs, then log transform) across all gene IDs sharing the selected gene name."
