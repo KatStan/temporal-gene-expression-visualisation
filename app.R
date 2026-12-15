@@ -25,7 +25,7 @@ ui <- bslib::page_fluid(
         h4("Temporal gene expression visualisation", class = "m-0"),
         div(
           class = "ms-auto",
-          actionButton("how-to", "How to Use"),
+          actionButton("how_to", "How to Use"),
           actionButton("dev_docs", "Developer Docs",
                        onclick ="window.open('https://katstan.github.io/temporal-gene-expression-visualisation', '_blank')"),
           actionButton("source_code_github", "App Code", 
@@ -62,6 +62,20 @@ ui <- bslib::page_fluid(
 # Server ------------------------------------------------------------------
 
 server <- function(input, output) {
+  
+  # how-to modal message -------------------------------------------
+  observe({ 
+    showModal( 
+      modalDialog( 
+        title = "How to Use the App", 
+        easy_close = TRUE, 
+        HTML(how_to_instructions),
+        size = "l" 
+      ) 
+    ) 
+  }) |> 
+    bindEvent(input$how_to) 
+  
   
   # gene table for selection -------------------------------
   gene_info <- table_single_selection_server("geneTable", gene_table)
