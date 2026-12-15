@@ -27,7 +27,9 @@ ui <- bslib::page_fluid(
           class = "ms-auto",
           actionButton("btn1", "Button 1"),
           actionButton("btn2", "Button 2"),
-          actionButton("btn3", "Button 3")
+          actionButton("btn3", "App Code", 
+                       icon = icon("github"),
+                       onclick ="window.open('https://github.com/KatStan/temporal-gene-expression-visualisation', '_blank')")
         )
       )
     ),
