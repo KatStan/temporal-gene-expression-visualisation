@@ -22,7 +22,7 @@ ui <- bslib::page_fluid(
   bslib::card(
       bslib::card_header(
         class = "bg-dark text-white d-flex align-items-center",
-        h4("My Shiny App", class = "m-0"),
+        h4("Temporal gene expression visualisation", class = "m-0"),
         div(
           class = "ms-auto",
           actionButton("btn1", "Button 1"),
